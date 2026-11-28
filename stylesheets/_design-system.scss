@@ -66,12 +66,6 @@ $on-accent: #101010;
   --mono-icon: invert(0);
 }
 
-$gradient-primary-signature: linear-gradient(
-  135deg,
-  #ddb11f 0%,
-  $accent-color 75%
-);
-
 // Typografie
 $font-headline: 'Manrope', sans-serif;
 $font-text: 'Epilogue', sans-serif;
@@ -255,52 +249,53 @@ $ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 // Cursor
-#custom-cursor {
+.custom-cursor {
   position: fixed;
-  top: 0;
-  left: 0;
+  z-index: 9999;
+  inset: 0 auto auto 0;
   width: 16px;
   height: 16px;
   border: 2px solid $accent-color;
-  background-color: transparent;
   border-radius: 50%;
+  visibility: hidden;
   pointer-events: none;
-  z-index: 9999;
-  opacity: 1;
-  transition: opacity 0.3s ease, transform 0.15s ease, background-color 0.2s ease;
-  transform: translate(-50%, -50%);
+  transform: translate3d(var(--cursor-x, 0px), var(--cursor-y, 0px), 0) translate(-50%, -50%);
 
-  &.active {
-    background-color: $accent-color;
-    transform: translate(-50%, -50%) scale(1.2);
-
-    .cursor-label {
-      opacity: 1;
-      transform: scale(1);
-    }
+  &.is-active {
+    background: $accent-color;
   }
 
-  .cursor-label {
+  &__label {
     position: absolute;
-    top: 12px;
-    left: 12px;
-    background-color: $accent-color;
-    color: $on-accent;
+    top: calc(100% + 8px);
+    left: 50%;
+    width: max-content;
+    max-width: min(18rem, calc(100vw - 24px));
     padding: 4px 10px;
-    border-radius: 4px 10px 10px 10px;
+    border-radius: $radius-md;
+    background: $accent-color;
+    color: $on-accent;
     font-family: $font-utility;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    transform: scale(0.8);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    font-size: $type-label-md;
+    font-weight: $weight-bold;
+    text-align: center;
+    transform: translateX(calc(-50% + var(--label-offset, 0px)));
+  }
+
+  &.label-above &__label {
+    top: auto;
+    bottom: calc(100% + 8px);
   }
 }
 
-.project-item, .btn-primary, header a, html, body {
-  cursor: none !important;
+:root.has-custom-cursor {
+  &, a, button, input, select, textarea, summary, label[for], [role='button'], [role='link'] {
+    cursor: none;
+  }
+
+  &:not(:has(.has-project-preview, .portfolio-grid[data-view='list'] .project-item:hover)) .custom-cursor {
+    visibility: visible;
+  }
 }
 
 // Globale Stile

@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="stylesheets/styles.css">
   <title>Über Mich | Elia Schankweiler</title>
 </head>
-<body>
+<body class="page-intro">
   
   <nav class="site-nav" aria-label="Hauptnavigation">
     <a class="site-nav__wordmark" href="index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
@@ -29,15 +29,11 @@
   </button>
 
   <!-- HERO SECTION -->
-  <section class="full-width hero">
-    <div class="flex-group container wide-width">
-      <div class="padding--0-6 padding--16-0 flex-group flex-col justify-center">
-        <p class="color-primary">Kreativität trifft Technik</p>
-        <h1 class="type-headline-large"><span class="gradient-text">Hinter den Pixeln.</span></h1>
-        <h2 class="type-headline-large">Wer ich bin & was mich antreibt.</h2>
-      </div>
-      <!-- Hier ein anderes Bild von dir einfügen -->
-      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="Elia Schankweiler Portrait" class="hero__img-about">
+  <section class="hero--intro wide-width" aria-labelledby="hero-title">
+    <div>
+      <p class="hero--intro__tag">Kreativität trifft Technik</p>
+      <h1 id="hero-title">Hinter den Pixeln.</h1>
+      <p class="hero--intro__subtitle">Wer ich bin & was mich antreibt.</p>
     </div>
   </section>
 
@@ -131,17 +127,7 @@
     </div>
   </section>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="custom-cursor">
-    <span class="cursor-label"></span>
-  </div>
-
   <script src="js/card-glow.js"></script>
-  <script>
-    // Kleiner Fix für den Cursor-Text auf der neuen Seite
-    document.querySelectorAll('.bento-item').forEach(el => {
-      el.addEventListener('mouseenter', () => cursorLabel.innerText = 'Info');
-    });
-  </script>
+  <script src="js/scroll-reveal.js"></script>
 </body>
 </html>

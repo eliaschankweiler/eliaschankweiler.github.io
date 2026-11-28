@@ -31,25 +31,17 @@
   </button>
 
   <!-- HERO SECTION -->
-  <section class="full-width hero">
-
-
-    <div class="flex-group container wide-width">
-      <div class="padding--0-6 padding--16-0 flex-group flex-col justify-center">
-        <p class="color-primary">Branding, Produktdesign, UI/UX & Development</p>
-        <h1 class="type-headline-large"><span class="gradient-text">Wave Energy</span></h1>
-        <h2 class="type-headline-large">Die smarte Alternative zum klassischen Energy-Drink.</h2>
-      </div>
+  <section class="hero--intro hero--compact wide-width" aria-labelledby="hero-title">
+    <div>
+      <p class="hero--intro__tag">Branding, Produktdesign, UI/UX & Development</p>
+      <h1 id="hero-title">Wave Energy</h1>
+      <p class="hero--intro__subtitle">Die smarte Alternative zum klassischen Energy-Drink.</p>
     </div>
   </section>
 
-  <!-- SECTION: TITELBILD -->
-  <section class="section-break wide-width padding--0-6">
-    <div class="card-portfolio">
-      <img src="wavetitelbild.png" alt="Wave Energy Hero" class="card-portfolio__image"
-        style="filter: none; aspect-ratio: auto;">
-    </div>
-  </section>
+  <div class="project-cover wide-width">
+    <img src="wavetitelbild.png" alt="Wave Energy Titelbild">
+  </div>
 
   <!-- INTRO SECTION -->
   <section class="section-break wide-width padding--0-6">
@@ -123,18 +115,8 @@
     </div>
   </section>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="custom-cursor">
-    <span class="cursor-label"></span>
-  </div>
-
   <script src="../../js/card-glow.js"></script>
-  <script>
-    // Spezifischer Cursor-Text für interaktive Bereiche
-    document.querySelectorAll('.card-portfolio').forEach(el => {
-      el.addEventListener('mouseenter', () => cursorLabel.innerText = 'View');
-    });
-  </script>
+  <script src="../../js/scroll-reveal.js"></script>
 </body>
 
 </html>

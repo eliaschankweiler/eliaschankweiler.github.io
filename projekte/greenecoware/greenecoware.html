@@ -29,24 +29,17 @@
   </button>
 
   <!-- HERO SECTION -->
-  <section class="full-width hero">
-   
-
-    <div class="flex-group container wide-width">
-      <div class="padding--0-6 padding--16-0 flex-group flex-col justify-center">
-        <p class="color-primary">Branding & UI/UX</p>
-        <h1 class="type-headline-large"><span class="gradient-text">GreenEcoWare</span></h1>
-        <h2 class="type-headline-large">Nachhaltiges Geschirr für die Gastronomie.</h2>
-      </div>
+  <section class="hero--intro hero--compact wide-width" aria-labelledby="hero-title">
+    <div>
+      <p class="hero--intro__tag">Branding & UI/UX</p>
+      <h1 id="hero-title">GreenEcoWare</h1>
+      <p class="hero--intro__subtitle">Nachhaltiges Geschirr für die Gastronomie.</p>
     </div>
   </section>
 
-  <!-- SECTION: TITELBILD -->
-  <section class="section-break wide-width padding--0-6">
-    <div class="card-portfolio">
-      <img src="greenecoware-titelbild.png" alt="GreenEcoWare Titelbild" class="card-portfolio__image" style="filter: none; aspect-ratio: auto;">
-    </div>
-  </section>
+  <div class="project-cover wide-width">
+    <img src="greenecoware-titelbild.png" alt="GreenEcoWare Titelbild">
+  </div>
 
   <!-- INTRO SECTION -->
   <section class="section-break wide-width padding--0-6">
@@ -147,17 +140,7 @@
     </div>
   </section>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="custom-cursor">
-    <span class="cursor-label"></span>
-  </div>
-
   <script src="../../js/card-glow.js"></script>
-  <script>
-    // Spezifischer Cursor-Text für PDF & Externe Links
-    document.querySelectorAll('.btn-primary[target="_blank"]').forEach(el => {
-      el.addEventListener('mouseenter', () => cursorLabel.innerText = 'Öffnen');
-    });
-  </script>
+  <script src="../../js/scroll-reveal.js"></script>
 </body>
 </html>

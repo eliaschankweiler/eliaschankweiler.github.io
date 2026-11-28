@@ -29,24 +29,17 @@
   </button>
 
   <!-- HERO SECTION -->
-  <section class="full-width hero">
-    
-
-    <div class="flex-group container wide-width">
-      <div class="padding--0-6 padding--16-0 flex-group flex-col justify-center">
-        <p class="color-primary">Street Photography</p>
-        <h1 class="type-headline-large"><span class="gradient-text">Trödelkiez 2024</span></h1>
-        <h2 class="type-headline-large">Flohmarkt und gute Stimmung in an der EKA</h2>
-      </div>
+  <section class="hero--intro hero--compact wide-width" aria-labelledby="hero-title">
+    <div>
+      <p class="hero--intro__tag">Street Photography</p>
+      <h1 id="hero-title">Trödelkiez 2024</h1>
+      <p class="hero--intro__subtitle">Flohmarkt und gute Stimmung in an der EKA</p>
     </div>
   </section>
 
-  <!-- SECTION: TITELBILD -->
-  <section class="section-break wide-width padding--0-6">
-    <div class="card-portfolio">
-      <img src="IMG_6993.jpg" alt="Trödelkiez 2024 Titelbild" class="card-portfolio__image" style="filter: none;">
-    </div>
-  </section>
+  <div class="project-cover wide-width">
+    <img src="IMG_6993.jpg" alt="Trödelkiez 2024 Titelbild" class="project-cover__portrait">
+  </div>
 
   <!-- INTRO SECTION -->
   <section class="section-break wide-width padding--0-6">
@@ -227,18 +220,8 @@
     </div>
   </section>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="custom-cursor">
-    <span class="cursor-label"></span>
-  </div>
-
   <script src="../../js/card-glow.js"></script>
+  <script src="../../js/scroll-reveal.js"></script>
   <script src="../../js/slideshow.js"></script>
-  <script>
-    // Spezifischer Cursor-Text für Externe Links
-    document.querySelectorAll('.btn-primary[target="_blank"]').forEach(el => {
-      el.addEventListener('mouseenter', () => cursorLabel.innerText = 'Öffnen');
-    });
-  </script>
 </body>
 </html>

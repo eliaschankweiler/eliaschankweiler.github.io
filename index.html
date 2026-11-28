@@ -31,12 +31,14 @@
   </button>
 
 
-  <section class="hero--intro wide-width" aria-labelledby="hero-title">
-    <div class="hero--intro__copy">
-      <h1 id="hero-title"><span>Hi, ich bin Elia Schankweiler</span> <span>Mediengestalter Digital und Print</span></h1>
-      <p class="hero--intro__welcome">Willkommen auf meiner Seite. Schön, dass du da bist!</p>
-    </div>
-  </section>
+  <div class="hero-scroll">
+    <section class="hero--intro wide-width" aria-labelledby="hero-title">
+      <div class="hero--intro__copy">
+        <h1 id="hero-title"><span>Hi, ich bin Elia Schankweiler</span> <span>Mediengestalter Digital und Print</span></h1>
+        <p class="hero--intro__welcome">Willkommen auf meiner Seite. Schön, dass du da bist!</p>
+      </div>
+    </section>
+  </div>
 
   <ul class="software-logos wide-width" role="list" aria-label="Verwendete Programme">
     <li><img src="img/software-logos/adobephotoshop.svg" alt="Adobe Photoshop" width="48" height="48"></li>
@@ -103,7 +105,7 @@
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
       </button>
     </div>
-    <div class="portfolio-grid" id="projects" data-view="grid">
+    <div class="portfolio-grid" id="projects" data-view="grid" data-desktop-view="list">
 
       <!-- Wave Energy -->
       <article class="project-item">
@@ -166,15 +168,11 @@
     </div>
   </section>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="custom-cursor">
-    <span class="cursor-label"></span>
-  </div>
-
   <script src="js/hero-typewriter.js"></script>
   <script src="js/hero-depth.js"></script>
   <script src="js/project-view.js"></script>
   <script src="js/card-glow.js"></script>
+  <script src="js/scroll-reveal.js"></script>
 </body>
 
 </html>

@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="stylesheets/styles.css">
   <title>Portfolio | Elia Schankweiler</title>
 </head>
-<body>
+<body class="page-intro">
   
   <nav class="site-nav" aria-label="Hauptnavigation">
     <a class="site-nav__wordmark" href="index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
@@ -29,13 +29,11 @@
   </button>
 
   <!-- HERO SECTION -->
-  <section class="full-width hero">
-    <div class="flex-group container wide-width">
-      <div class="padding--0-6 padding--16-0 flex-group flex-col justify-center">
-        <p class="color-primary">Ausgewählte Arbeiten</p>
-        <h1 class="type-headline-large"><span class="gradient-text">Portfolio.</span></h1>
-        <h2 class="type-headline-large">Digitale Lösungen & kreative Konzepte.</h2>
-      </div>
+  <section class="hero--intro wide-width" aria-labelledby="hero-title">
+    <div>
+      <p class="hero--intro__tag">Ausgewählte Arbeiten</p>
+      <h1 id="hero-title">Portfolio.</h1>
+      <p class="hero--intro__subtitle">Digitale Lösungen & kreative Konzepte.</p>
     </div>
   </section>
 
@@ -110,12 +108,8 @@
     </div>
   </section>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="custom-cursor">
-    <span class="cursor-label"></span>
-  </div>
-
   <script src="js/project-view.js"></script>
   <script src="js/card-glow.js"></script>
+  <script src="js/scroll-reveal.js"></script>
 </body>
 </html>

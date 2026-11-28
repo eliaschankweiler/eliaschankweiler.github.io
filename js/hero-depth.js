@@ -1,6 +1,8 @@
 ﻿(() => {
   const hero = document.querySelector('.hero--intro');
-  if (!hero) return;
+  const track = hero?.parentElement;
+  if (!track) return;
+  track.classList.add('is-depth-active');
 
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   let framePending = false;
@@ -10,8 +12,8 @@
     framePending = false;
     if (!motion.matches) return;
 
-    const distance = hero.offsetHeight * 0.6;
-    const depth = Math.max(0, Math.min(window.scrollY / distance, 1));
+    const distance = track.offsetHeight - hero.offsetHeight;
+    const depth = distance > 0 ? Math.max(0, Math.min(-track.getBoundingClientRect().top / distance, 1)) : 0;
     if (depth === previousDepth) return;
 
     hero.style.setProperty('--hero-depth', depth);
