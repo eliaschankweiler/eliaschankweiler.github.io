@@ -481,7 +481,7 @@ img {
 
 // Layout-Utilities
 .section-break {
-  padding-block: $spacing-20;
+  padding-block: clamp(3.25rem, 12vw, #{$spacing-20});
 }
 
 .layout-editorial {

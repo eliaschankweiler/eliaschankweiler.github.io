@@ -1,28 +1,69 @@
 const navigation = document.querySelector('.site-nav');
 
 if (navigation) {
-  let lastScrollY = window.scrollY;
+  const mobile = window.matchMedia('(max-width: 767px)');
+  const toggle = navigation.querySelector('.site-nav__toggle');
+  const panel = navigation.querySelector('.site-nav__panel');
   const hiddenClass = 'site-nav--hidden';
+  let lastScrollY = window.scrollY;
+
   const revealNavigation = () => navigation.classList.remove(hiddenClass);
+
+  function setMenu(expanded) {
+    const open = mobile.matches && expanded;
+    navigation.classList.toggle('is-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    panel.inert = mobile.matches && !open;
+  }
+
+  if (toggle && panel) {
+    setMenu(false);
+    toggle.hidden = false;
+    navigation.classList.add('is-menu-ready');
+
+    toggle.addEventListener('click', () => {
+      navigation.classList.add('has-menu-interaction');
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    panel.addEventListener('click', event => {
+      if (!mobile.matches || !event.target.closest('a[href]')) return;
+      toggle.focus({ preventScroll: true });
+      setMenu(false);
+    });
+
+    document.addEventListener('pointerdown', event => {
+      if (!navigation.contains(event.target)) setMenu(false);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      toggle.focus({ preventScroll: true });
+      setMenu(false);
+    });
+
+    mobile.addEventListener('change', () => {
+      const focusWasInPanel = panel.contains(document.activeElement);
+      setMenu(false);
+      if (mobile.matches && focusWasInPanel) toggle.focus({ preventScroll: true });
+      revealNavigation();
+    });
+  }
 
   window.addEventListener('scroll', () => {
     const scrollY = Math.max(0, window.scrollY);
 
     if (scrollY !== lastScrollY) {
-      const shouldHide = scrollY > lastScrollY &&
-        scrollY > 100 &&
-        !navigation.matches(':focus-within');
+      const shouldHide = !mobile.matches && scrollY > lastScrollY &&
+        scrollY > 100 && !navigation.matches(':focus-within');
       navigation.classList.toggle(hiddenClass, shouldHide);
       lastScrollY = scrollY;
     }
   }, { passive: true });
 
   navigation.addEventListener('focusin', revealNavigation);
-
   window.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse' && event.clientY <= 32) {
-      revealNavigation();
-    }
+    if (event.pointerType === 'mouse' && event.clientY <= 32) revealNavigation();
   }, { passive: true });
 }
 

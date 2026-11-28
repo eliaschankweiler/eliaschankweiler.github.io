@@ -11,11 +11,16 @@
   
   <nav class="site-nav" aria-label="Hauptnavigation">
     <a class="site-nav__wordmark" href="../../index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
-    <ul class="site-nav__list">
-      <li><a href="../../index.html" class="nav-link">Home</a></li>
-      <li><a href="../../portfolio.html" class="nav-link">Portfolio</a></li>
-      <li><a href="../../ueber-mich.html" class="nav-link">Über mich</a></li>
-    </ul>
+    <button class="site-nav__toggle" type="button" aria-label="Menü öffnen" aria-controls="site-nav-panel" aria-expanded="false" hidden>
+      <span aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <div class="site-nav__panel" id="site-nav-panel">
+      <ul class="site-nav__list">
+        <li><a href="../../index.html" class="nav-link">Home</a></li>
+        <li><a href="../../portfolio.html" class="nav-link">Portfolio</a></li>
+        <li><a href="../../ueber-mich.html" class="nav-link">Über mich</a></li>
+      </ul>
+    </div>
   </nav>
 
   <button class="theme-toggle" type="button" aria-label="Heller Modus" aria-pressed="false" hidden>
@@ -219,6 +224,39 @@
       <a href="../../portfolio.html" class="btn-primary">Zurück zum Portfolio</a>
     </div>
   </section>
+
+  <footer class="site-footer wide-width">
+    <a class="site-footer__wordmark" href="../../index.html" aria-label="Elia Schankweiler – Home">
+      <span>Elia</span>
+      <span>Schankweiler</span>
+    </a>
+    <nav class="site-footer__nav" aria-label="Fußnavigation">
+      <div>
+        <h2>Seiten</h2>
+        <ul role="list">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../portfolio.html">Portfolio</a></li>
+          <li><a href="../../ueber-mich.html">Über mich</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekte</h2>
+        <ul role="list">
+          <li><a href="../wave/wave.html">Wave Energy</a></li>
+          <li><a href="trödelkiez2024.html" aria-current="page">Trödelkiez 2024</a></li>
+          <li><a href="../greenecoware/greenecoware.html">GreenEcoWare</a></li>
+          <li><a href="../paulas-garden/paulas-garden.html">Paulas Garden</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Rechtliches</h2>
+        <ul role="list">
+          <li><a href="../../impressum.html">Impressum</a></li>
+          <li><a href="../../datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+  </footer>
 
   <script src="../../js/card-glow.js"></script>
   <script src="../../js/scroll-reveal.js"></script>

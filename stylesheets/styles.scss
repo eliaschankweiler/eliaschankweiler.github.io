@@ -51,8 +51,11 @@ html {
 }
 
 .padding--0-6 {
-  padding-left: $spacing-6 !important;
-  padding-right: $spacing-6 !important;
+  padding-inline: $spacing-6 !important;
+
+  @media (max-width: $breakpoint-mobile-max) {
+    padding-inline: $hero-gutter !important;
+  }
 }
 
 .padding--16-0 {
@@ -155,19 +158,119 @@ html {
   }
 }
 
+.site-nav__toggle {
+  display: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: $breakpoint-mobile-max) {
+  .site-nav.is-menu-ready {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: auto;
+    min-height: $nav-height;
+    gap: 0;
+    padding-inline: $spacing-2;
+
+    .site-nav__wordmark {
+      justify-self: start;
+      margin-inline: $spacing-1 0;
+    }
+
+    .site-nav__toggle:not([hidden]) {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 0;
+      border-radius: $radius-md;
+      background: none;
+      color: $text-color;
+      cursor: pointer;
+
+      span {
+        position: relative;
+        display: block;
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      i {
+        position: absolute;
+        inset: calc(50% - 1px) 0 auto;
+        height: 2px;
+        border-radius: $radius-full;
+        background: currentColor;
+      }
+
+      i:first-child { transform: translateY(-6px); }
+      i:last-child { transform: translateY(6px); }
+
+      &[aria-expanded='true'] {
+        color: var(--accent-text);
+
+        i:first-child { transform: rotate(45deg); }
+        i:nth-child(2) { opacity: 0; }
+        i:last-child { transform: rotate(-45deg); }
+      }
+    }
+
+    .site-nav__panel {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .site-nav__list {
+      display: block;
+      min-height: 0;
+      padding: 0 $spacing-1;
+      overflow: hidden;
+    }
+
+    .nav-link {
+      justify-content: flex-start;
+      min-height: 3rem;
+      padding-inline: $spacing-3;
+    }
+
+    &.is-menu-open .site-nav__panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-nav__toggle i {
+        transition: transform 0.25s $ease-out-expo, opacity 0.18s ease;
+      }
+
+      &.has-menu-interaction .site-nav__panel {
+        transition: grid-template-rows 0.28s $ease-out-expo, opacity 0.18s ease, visibility 0.28s;
+      }
+    }
+  }
+}
+
 @media (max-width: 420px) {
-  .site-nav__wordmark {
+  .site-nav:not(.is-menu-ready) .site-nav__wordmark {
     margin-inline-start: $spacing-2;
     padding-inline-end: $spacing-2;
     font-size: $type-label-md;
   }
 
-  .site-nav__list {
+  .site-nav:not(.is-menu-ready) .site-nav__list {
     gap: 0;
     padding-inline: $spacing-1;
   }
 
-  .nav-link {
+  .site-nav:not(.is-menu-ready) .nav-link {
     padding-inline: 0.375rem;
     font-size: $type-label-md;
   }
@@ -225,6 +328,10 @@ html {
   .hero-scroll.is-depth-active {
     --hero-hold: clamp(10rem, 38svh, 24rem);
     min-height: calc(100svh + var(--hero-hold));
+
+    @media (max-width: $breakpoint-mobile-max) {
+      --hero-hold: clamp(4rem, 16svh, 8rem);
+    }
 
     > .hero--intro {
       position: sticky;
@@ -366,7 +473,8 @@ html {
 .timeline {
   position: relative;
   border-left: 2px solid rgb(var(--text-rgb) / 0.2);
-  padding-left: $spacing-8;
+  --timeline-inset: clamp(1.25rem, 5vw, #{$spacing-8});
+  padding-left: var(--timeline-inset);
   margin-left: $spacing-2;
 
   .timeline-item {
@@ -376,7 +484,7 @@ html {
     &::before {
       content: '';
       position: absolute;
-      left: calc(-#{$spacing-8} - 7px);
+      left: calc(-1 * var(--timeline-inset) - 7px);
       top: 0.5rem;
       width: 12px;
       height: 12px;
@@ -409,7 +517,7 @@ html {
     background: rgba($accent-color, 0.14);
     border: 1px solid rgb(var(--text-rgb) / 0.05);
     border-radius: $radius-lg;
-    padding: $spacing-8;
+    padding: clamp(1rem, 5vw, #{$spacing-8});
     transition: border-color 0.3s ease;
 
     &:hover {
@@ -674,5 +782,112 @@ html {
     .slideshow-inner {
       aspect-ratio: 2 / 3 !important; // Vertikales Format für die Slideshow auf Mobile
     }
+  }
+}
+// Fußnavigation
+.site-footer {
+  display: grid;
+  gap: $spacing-6;
+  margin-block-start: $spacing-8;
+  padding: $spacing-6 $hero-gutter calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--nav-border);
+
+  @media (min-width: $breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: $spacing-8;
+    padding-block-start: $spacing-8;
+  }
+
+  &__wordmark {
+    display: block;
+    width: fit-content;
+    align-self: start;
+    font-family: $font-headline;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: $weight-black;
+    line-height: $line-height-tight;
+
+    span {
+      display: block;
+    }
+  }
+
+  &__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-4 $spacing-3;
+
+    @media (min-width: $breakpoint-tablet) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+
+    h2 {
+      @include type-label-lg;
+      margin-bottom: $spacing-2;
+      font-weight: $weight-bold;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 2.75rem;
+      font-family: $font-utility;
+      font-size: $type-label-lg;
+      line-height: $line-height-normal;
+      overflow-wrap: anywhere;
+
+      @media (min-width: $breakpoint-tablet) {
+        min-height: 2.25rem;
+      }
+
+      &[aria-current='page'],
+      &:hover {
+        color: var(--accent-text);
+      }
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: $radius-default;
+  }
+}
+
+// Rechtsseiten
+.legal-page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 4rem) $hero-gutter $spacing-6;
+
+  h1 {
+    margin-bottom: $spacing-3;
+    font-size: clamp(2rem, 9vw, 5rem);
+    overflow-wrap: normal;
+  }
+
+  h2 {
+    @include type-headline-lg;
+    margin-bottom: $spacing-2;
+  }
+
+  section {
+    margin-top: $spacing-8;
+  }
+
+  p + p {
+    margin-top: $spacing-2;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    overflow-wrap: anywhere;
   }
 }
