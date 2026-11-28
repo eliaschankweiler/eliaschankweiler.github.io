@@ -1,19 +1,32 @@
 const cursor = document.getElementById('custom-cursor');
 const cursorLabel = cursor.querySelector('.cursor-label');
-const header = document.querySelector('.side-nav');
-let lastScrollY = window.scrollY;
+const navigation = document.querySelector('.site-nav');
 
-// Header Hide/Show Logik
-window.addEventListener('scroll', () => {
-  if (window.scrollY > lastScrollY && window.scrollY > 100) {
-    // Scroll nach unten -> Verstecken (nach links)
-    header.classList.add('header--hidden');
-  } else {
-    // Scroll nach oben -> Zeigen
-    header.classList.remove('header--hidden');
-  }
-  lastScrollY = window.scrollY;
-});
+if (navigation) {
+  let lastScrollY = window.scrollY;
+  const hiddenClass = 'site-nav--hidden';
+  const revealNavigation = () => navigation.classList.remove(hiddenClass);
+
+  window.addEventListener('scroll', () => {
+    const scrollY = Math.max(0, window.scrollY);
+
+    if (scrollY !== lastScrollY) {
+      const shouldHide = scrollY > lastScrollY &&
+        scrollY > 100 &&
+        !navigation.matches(':focus-within');
+      navigation.classList.toggle(hiddenClass, shouldHide);
+      lastScrollY = scrollY;
+    }
+  }, { passive: true });
+
+  navigation.addEventListener('focusin', revealNavigation);
+
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && event.clientY <= 32) {
+      revealNavigation();
+    }
+  }, { passive: true });
+}
 
 // Deaktivieren auf Touch-Geräten
 if (window.matchMedia("(pointer: coarse)").matches) {
@@ -25,27 +38,10 @@ window.addEventListener('mousemove', (e) => {
   cursor.style.left = e.clientX + 'px';
   cursor.style.top = e.clientY + 'px';
 
-  // Nav Einblenden bei Hover in der Nähe
-  if (header && header.classList.contains('header--hidden')) {
-    const isDesktop = window.innerWidth >= 768;
-    const triggerArea = 300; // Bereich in Pixeln vom Rand
-
-    if (isDesktop) {
-      // Desktop: Nav ist unten links positioniert
-      if (e.clientX < triggerArea && e.clientY > window.innerHeight - triggerArea) {
-        header.classList.remove('header--hidden');
-      }
-    } else {
-      // Mobile: Nav ist unten zentriert
-      if (e.clientY > window.innerHeight - triggerArea) {
-        header.classList.remove('header--hidden');
-      }
-    }
-  }
 });
 
 // Interaktive Elemente für den Label-Effekt
-document.querySelectorAll('.btn-primary, .project-item, .nav-link, .btn-editorial').forEach(el => {
+document.querySelectorAll('.btn-primary, .project-item').forEach(el => {
   el.addEventListener('mouseenter', () => {
     cursor.classList.add('active');
     
@@ -67,7 +63,7 @@ document.querySelectorAll('.btn-primary, .project-item, .nav-link, .btn-editoria
 }
 
 // Spotlight Effekt beibehalten
-document.querySelectorAll('.card-portfolio, .btn-primary, .side-nav').forEach(card => {
+document.querySelectorAll('.card-portfolio, .btn-primary').forEach(card => {
   card.addEventListener('mousemove', e => {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;

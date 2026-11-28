@@ -1,27 +1,34 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../../js/theme.js"></script>
   <link rel="stylesheet" href="../../stylesheets/styles.css">
-  <link rel="stylesheet" href="../../stylesheets/design-system.css">
   <title>Paulas Garden | Projekt | Elia Schankweiler</title>
 </head>
+
 <body>
-  
-  <nav class="side-nav">
-    <ul class="side-nav__list">
-      <li><a href="../../index.html" class="nav-link" data-label="Home">
-        <img src="../../img/icons/house-solid-full.svg" alt="Home" class="nav-icon">
-      </a></li>
-      <li><a href="../../portfolio.html" class="nav-link" data-label="Portfolio">
-        <img src="../../img/icons/icons-solid-full.svg" alt="Portfolio" class="nav-icon">
-      </a></li>
-      <li><a href="../../ueber-mich.html" class="nav-link" data-label="Über mich">
-        <img src="../../img/icons/user-solid-full.svg" alt="Über mich" class="nav-icon">
-      </a></li>
+
+  <nav class="site-nav" aria-label="Hauptnavigation">
+    <a class="site-nav__wordmark" href="../../index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
+    <ul class="site-nav__list">
+      <li><a href="../../index.html" class="nav-link">Home</a></li>
+      <li><a href="../../portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="../../ueber-mich.html" class="nav-link">Über mich</a></li>
     </ul>
   </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Heller Modus" aria-pressed="false" hidden>
+    <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+    </svg>
+    <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+      <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
+    </svg>
+  </button>
 
   <!-- HERO SECTION -->
   <section class="full-width hero">
@@ -37,7 +44,8 @@
   <!-- LARGE SHOWCASE IMAGE -->
   <section class="full-width" style="padding-top: 12rem; padding-bottom: 4rem;">
     <div class="wide-width padding--0-6">
-      <img src="paulas-garden-screendesign-webapp-start.png" alt="Paulas Garden App Showcase" style="width: 100%; height: auto; border-radius: 0.75rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+      <img src="paulas-garden-screendesign-webapp-start.png" alt="Paulas Garden App Showcase"
+        style="width: 100%; height: auto; border-radius: 0.75rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
     </div>
   </section>
 
@@ -47,7 +55,8 @@
       <h2 class="type-headline-large">Konzept</h2>
       <div class="layout-editorial__body">
         <p style="margin-bottom: 2rem;">
-          Paulas Garden ist eine intuitive Web-Anwendung, für das fiktive Gartencenter Paulas Garden. Programmiert für Tablets, optimiert für responsive Darstellung.
+          Paulas Garden ist eine intuitive Web-Anwendung, für das fiktive Gartencenter Paulas Garden. Programmiert für
+          Tablets, optimiert für responsive Darstellung.
         </p>
         <a href="Konzeption-Paulas-Garden.pdf" class="btn-primary" target="_blank">Zum Konzept (PDF)</a>
       </div>
@@ -57,39 +66,52 @@
   <!-- SEKTION: SCREENDESIGN -->
   <section class="section-break wide-width padding--0-6">
     <h2 class="type-headline-large" style="margin-bottom: 3rem;">Screendesign</h2>
-    
-    <div class="bento-grid">
-      <!-- Großes Fokus-Bild -->
-      <div class="bento-item bento-item--large" style="padding: 0; overflow: visible; background: transparent; border: none;">
-        <img src="paulas-garden-screendesign-webapp-lovestory.png" alt="Screendesign Dashboard" style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
-      </div>
-      
-      <!-- Detail Ansichten -->
-      <div class="bento-item" style="padding: 0; overflow: visible; background: transparent; border: none;">
-        <img src="paulas-garden-screendesign-webapp-angebote.png" alt="Mobile View 1" style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
-      </div>
-      
-      <div class="bento-item" style="padding: 0; overflow: visible; background: transparent; border: none;">
-        <img src="paulas-garden-screendesign-webapp-angebote-2.png" alt="Mobile View 2" style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+
+    <div class="flex-group flex-col gap-6">
+      <!-- Großes Fokus-Bild: Lovestory -->
+      <div>
+        <img src="paulas-garden-screendesign-webapp-lovestory.png" alt="Screendesign Dashboard"
+          style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
       </div>
 
-      <!-- Mittleres Banner -->
-      <div class="bento-item bento-item--medium" style="padding: 0; overflow: visible; background: transparent; border: none;">
-        <img src="paulas-garden-screendesign-gutscheine.png" alt="UI Components" style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+      <!-- Nebeneinander: Mobile Ansichten Angebote -->
+      <div class="grid-2">
+
+        <!-- Showcase: Gutscheine 3 -->
+        <div>
+          <img src="paulas-garden-screendesign-gutscheine-3.png" alt="Screendesign Showcase"
+            style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+        </div>
+
+        <div>
+          <img src="paulas-garden-screendesign-gutscheine-2.png" alt="Screendesign Showcase"
+            style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+        </div>
+
       </div>
 
-      <!-- Zusätzliche Screendesign Platzhalter -->
-      <div class="bento-item" style="padding: 0; overflow: visible; background: transparent; border: none;">
-        <img src="paulas-garden-screendesign-gutscheine-2.png" alt="Screendesign Detail" style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+      <div>
+        <img src="paulas-garden-screendesign-webapp-angebote.png" alt="Mobile View 1"
+          style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
       </div>
 
-      <div class="bento-item bento-item--medium" style="padding: 0; overflow: visible; background: transparent; border: none;">
-        <img src="paulas-garden-screendesign-gutscheine-3.png" alt="Screendesign Showcase" style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+      <div>
+        <img src="paulas-garden-screendesign-webapp-angebote-2.png" alt="Mobile View 2"
+          style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
       </div>
 
-      <div class="bento-item bento-item--large" style="padding: 0; overflow: visible; background: transparent; border: none;">
-        <img src="paulas-garden-screendesign-gruene-events.png" alt="Screendesign Fokus" style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+      <!-- Banner: Gutscheine Übersicht -->
+      <div>
+        <img src="paulas-garden-screendesign-gutscheine.png" alt="UI Components"
+          style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
       </div>
+
+      <!-- Fokus-Bild: Grüne Events -->
+      <div>
+        <img src="paulas-garden-screendesign-gruene-events.png" alt="Screendesign Fokus"
+          style="width: 100%; height: auto; display: block; border-radius: 0.75rem;">
+      </div>
+    </div>
 
 
 
@@ -110,4 +132,5 @@
 
   <script src="../../js/card-glow.js"></script>
 </body>
+
 </html>

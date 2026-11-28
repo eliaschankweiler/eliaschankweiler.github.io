@@ -19,8 +19,7 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: "Lufga Bold", sans-serif;
   color: #FFFEDD;
-  -webkit-hyphens: auto;
-          hyphens: auto;
+  hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }
 
@@ -48,8 +47,7 @@ p {
   font-size: 21px;
   font-size: clamp(1.125rem, 1.0208rem + 0.3333vw, 1.3125rem);
   line-height: 29.4px;
-  -webkit-hyphens: auto;
-          hyphens: auto;
+  hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }
 

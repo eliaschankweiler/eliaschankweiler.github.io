@@ -4,43 +4,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="stylesheets/styles.css">
-  <link rel="stylesheet" href="stylesheets/design-system.css">
   <title>Portfolio</title>
 </head>
 
-<body>
+<body class="page-home">
 
-  <nav class="side-nav">
-    <ul class="side-nav__list">
-      <li><a href="index.html" class="nav-link is-active" data-label="Home">
-          <img src="img/icons/house-solid-full.svg" alt="Home" class="nav-icon">
-        </a></li>
-      <li><a href="portfolio.html" class="nav-link" data-label="Portfolio">
-          <img src="img/icons/icons-solid-full.svg" alt="Portfolio" class="nav-icon">
-        </a></li>
-      <li><a href="ueber-mich.html" class="nav-link" data-label="Über mich">
-          <img src="img/icons/user-solid-full.svg" alt="Über mich" class="nav-icon">
-        </a></li>
+  <nav class="site-nav" aria-label="Hauptnavigation">
+    <a class="site-nav__wordmark" href="index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
+    <ul class="site-nav__list">
+      <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="ueber-mich.html" class="nav-link">Über mich</a></li>
     </ul>
   </nav>
 
+  <button class="theme-toggle" type="button" aria-label="Heller Modus" aria-pressed="false" hidden>
+    <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+    </svg>
+    <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+      <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
+    </svg>
+  </button>
 
-  <section class="full-width hero">
-    <div class="flex-group container wide-width">
-      <div class=" padding--0-6 padding--16-0 flex-group flex-col justify-center">
-        <p class="color-primary">Elia Schankweiler - Mediengestalter Digital</p>
-        <h1 class="type-headline-large"><span class="gradient-text"> Lorem Ipsum </span></h1>
-        <h2 class="type-headline-large">Lorem Ipsum dolor sit amet.</h2>
-      </div>
 
-      <img src="img/bild-elia-arbeitsplatz-website-hero.webp" alt="Bild von mir">
-
+  <section class="hero--intro wide-width" aria-labelledby="hero-title">
+    <div class="hero--intro__copy">
+      <h1 id="hero-title"><span>Hi, ich bin Elia Schankweiler</span> <span>Mediengestalter Digital und Print</span></h1>
+      <p class="hero--intro__welcome">Willkommen auf meiner Seite. Schön, dass du da bist!</p>
     </div>
   </section>
 
-  <!-- JS MARQUEE BAND -->
-  <div id="tech-marquee" class="wide-width"></div>
+  <ul class="software-logos wide-width" role="list" aria-label="Verwendete Programme">
+    <li><img src="img/software-logos/adobephotoshop.svg" alt="Adobe Photoshop" width="48" height="48"></li>
+    <li><img src="img/software-logos/adobeillustrator.svg" alt="Adobe Illustrator" width="48" height="48"></li>
+    <li><img src="img/software-logos/adobeindesign.svg" alt="Adobe InDesign" width="48" height="48"></li>
+    <li><img src="img/software-logos/adobelightroom.svg" alt="Adobe Lightroom" width="48" height="48"></li>
+    <li><img src="img/software-logos/adobepremierepro.svg" alt="Adobe Premiere Pro" width="48" height="48"></li>
+    <li><img src="img/software-logos/adobeaftereffects.svg" alt="Adobe After Effects" width="48" height="48"></li>
+    <li><img src="img/software-logos/figma.svg" alt="Figma" width="48" height="48"></li>
+    <li><img src="img/software-logos/wordpress.svg" alt="WordPress" width="48" height="48"></li>
+  </ul>
 
   <!-- TEASER: ÜBER MICH -->
   <section class="section-break wide-width padding--0-6">
@@ -85,18 +92,24 @@
         </div>
       </div>
     </div>
+
+
+
+    <div class="project-view" role="group" aria-label="Projektansicht" hidden>
+      <button type="button" data-project-view="grid" aria-controls="projects" aria-pressed="true" aria-label="Raster" title="Raster">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
+      <button type="button" data-project-view="list" aria-controls="projects" aria-pressed="false" aria-label="Liste" title="Liste">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
+      </button>
     </div>
-
-
-
-    <!-- Slider für 4 Karten -->
-    <div class="project-slider">
+    <div class="portfolio-grid" id="projects" data-view="grid">
 
       <!-- Wave Energy -->
       <article class="project-item">
         <a href="projekte/wave/wave.html">
           <div class="card-portfolio">
-            <img src="projekte/wave/wavetitelbild.png" alt="Wave Energy" class="card-portfolio__image">
+            <img src="img/hero-projekte/wave.jpg" loading="lazy" alt="Wave Energy" class="card-portfolio__image">
           </div>
           <div class="card-portfolio__body">
             <h3 class="card-portfolio__title">Wave Energy</h3>
@@ -110,7 +123,7 @@
       <article class="project-item">
         <a href="projekte/trödelkiez2024/trödelkiez2024.html">
           <div class="card-portfolio">
-            <img src="projekte/trödelkiez2024/IMG_6993.jpg" alt="Trödelkiez 2024" class="card-portfolio__image">
+            <img src="img/hero-projekte/troedelkiez.jpg" loading="lazy" alt="Trödelkiez 2024" class="card-portfolio__image">
           </div>
           <div class="card-portfolio__body">
             <h3 class="card-portfolio__title">Trödelkiez 2024</h3>
@@ -124,7 +137,7 @@
       <article class="project-item">
         <a href="projekte/greenecoware/greenecoware.html">
           <div class="card-portfolio">
-            <img src="projekte/greenecoware/greenecoware-titelbild.png" alt="GreenEcoWare"
+            <img src="img/hero-projekte/greenecoware.jpg" loading="lazy" alt="GreenEcoWare"
               class="card-portfolio__image">
           </div>
           <div class="card-portfolio__body">
@@ -139,7 +152,7 @@
       <article class="project-item">
         <a href="projekte/paulas-garden/paulas-garden.html">
           <div class="card-portfolio">
-            <img src="projekte/paulas-garden/paulas-garden-screendesign-webapp-start.png" alt="Paulas Garden"
+            <img src="img/hero-projekte/paulas-garden.jpg" loading="lazy" alt="Paulas Garden"
               class="card-portfolio__image">
           </div>
           <div class="card-portfolio__body">
@@ -158,7 +171,9 @@
     <span class="cursor-label"></span>
   </div>
 
-  <script src="js/marquee.js"></script>
+  <script src="js/hero-typewriter.js"></script>
+  <script src="js/hero-depth.js"></script>
+  <script src="js/project-view.js"></script>
   <script src="js/card-glow.js"></script>
 </body>
 

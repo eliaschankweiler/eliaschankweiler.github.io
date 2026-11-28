@@ -3,25 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../../js/theme.js"></script>
   <link rel="stylesheet" href="../../stylesheets/styles.css">
-  <link rel="stylesheet" href="../../stylesheets/design-system.css">
   <title>GreenEcoWare | Elia Schankweiler</title>
 </head>
 <body>
   
-  <nav class="side-nav">
-    <ul class="side-nav__list">
-      <li><a href="../../index.html" class="nav-link" data-label="Home">
-        <img src="../../img/icons/house-solid-full.svg" alt="Home" class="nav-icon">
-      </a></li>
-      <li><a href="../../portfolio.html" class="nav-link is-active" data-label="Portfolio">
-        <img src="../../img/icons/icons-solid-full.svg" alt="Portfolio" class="nav-icon">
-      </a></li>
-      <li><a href="../../ueber-mich.html" class="nav-link" data-label="Über mich">
-        <img src="../../img/icons/user-solid-full.svg" alt="Über mich" class="nav-icon">
-      </a></li>
+  <nav class="site-nav" aria-label="Hauptnavigation">
+    <a class="site-nav__wordmark" href="../../index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
+    <ul class="site-nav__list">
+      <li><a href="../../index.html" class="nav-link">Home</a></li>
+      <li><a href="../../portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="../../ueber-mich.html" class="nav-link">Über mich</a></li>
     </ul>
   </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Heller Modus" aria-pressed="false" hidden>
+    <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+    </svg>
+    <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+      <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
+    </svg>
+  </button>
 
   <!-- HERO SECTION -->
   <section class="full-width hero">
@@ -136,7 +141,7 @@
   </section>
 
   <!-- FOOTER CTA -->
-  <section class="section-break wide-width padding--0-6" style="text-align: center; border-top: 1px solid rgba(255,230,212,0.1);">
+  <section class="section-break wide-width padding--0-6" style="text-align: center; border-top: 1px solid rgb(var(--text-rgb) / 10%);">
     <div style="margin-top: 1rem;">
       <a href="../../portfolio.html" class="btn-primary">Zurück zum Portfolio</a>
     </div>
