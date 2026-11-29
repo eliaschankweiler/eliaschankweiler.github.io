@@ -354,6 +354,9 @@ div.flex.cta-content {
     -o-object-fit: contain;
        object-fit: contain;
   }
+  .hero .hero-img-wrapper .hero-img.hero-img--cover {
+    object-fit: contain;
+  }
   .hero .sm-wrapper {
     height: 100%;
   }

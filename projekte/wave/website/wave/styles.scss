@@ -403,6 +403,10 @@ div.flex.cta-content{
         height: 100%;
         width: 100%;
         object-fit: contain;
+
+        &.hero-img--cover {
+          object-fit: contain;
+        }
         }
       }
       .sm-wrapper{

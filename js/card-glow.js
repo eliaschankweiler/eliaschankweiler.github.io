@@ -67,8 +67,7 @@ if (navigation) {
   }, { passive: true });
 }
 
-// Spotlight Effekt beibehalten
-document.querySelectorAll('.card-portfolio, .btn-primary').forEach(card => {
+document.querySelectorAll('.card-portfolio').forEach(card => {
   card.addEventListener('mousemove', e => {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -76,6 +75,29 @@ document.querySelectorAll('.card-portfolio, .btn-primary').forEach(card => {
 
     card.style.setProperty('--mouse-x', `${x}px`);
     card.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+
+const pillMotion = window.matchMedia(
+  '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+);
+
+document.querySelectorAll('.chip, .nav-link, .card-portfolio__description').forEach(pill => {
+  const surface = pill.matches('.card-portfolio__description') ? pill.closest('.card-portfolio') || pill : pill;
+  surface.addEventListener('pointermove', event => {
+    if (!pillMotion.matches || event.pointerType !== 'mouse') return;
+
+    const rect = surface.getBoundingClientRect();
+    const clamp = value => Math.max(-1, Math.min(1, value));
+    const x = clamp((event.clientX - rect.left) / rect.width * 2 - 1);
+    const y = clamp((event.clientY - rect.top) / rect.height * 2 - 1);
+    pill.style.setProperty('--pill-x', `${x * 4}px`);
+    pill.style.setProperty('--pill-y', `${y * 3}px`);
+  }, { passive: true });
+
+  surface.addEventListener('pointerleave', () => {
+    pill.style.removeProperty('--pill-x');
+    pill.style.removeProperty('--pill-y');
   });
 });
 
@@ -89,6 +111,8 @@ document.querySelectorAll('.card-portfolio, .btn-primary').forEach(card => {
   cursor.append(label);
   document.body.append(cursor);
 
+  const captionMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  let captionPosition;
   let pointer;
   let frame = 0;
 
@@ -116,11 +140,24 @@ document.querySelectorAll('.card-portfolio, .btn-primary').forEach(card => {
 
     if (label.textContent !== caption) label.textContent = caption;
     label.hidden = !caption;
-    if (!caption) return;
+    if (!caption) {
+      captionPosition = undefined;
+      return;
+    }
 
     const halfWidth = label.offsetWidth / 2;
     const center = Math.max(halfWidth + 8, Math.min(x, root.clientWidth - halfWidth - 8));
-    cursor.style.setProperty('--label-offset', center - x + 'px');
+    captionPosition ??= { x: center, y };
+    const dx = center - captionPosition.x;
+    const dy = y - captionPosition.y;
+    const unsettled = captionMotion.matches && Math.hypot(dx, dy) > 0.4;
+    captionPosition.x = unsettled ? captionPosition.x + dx * 0.28 : center;
+    captionPosition.y = unsettled ? captionPosition.y + dy * 0.28 : y;
+    const tilt = unsettled ? Math.max(-5, Math.min(5, dx * 0.09 + dy * 0.04)) : 0;
+    cursor.style.setProperty('--label-offset', captionPosition.x - x + 'px');
+    label.style.translate = '0 ' + (captionPosition.y - y) + 'px';
+    label.style.rotate = tilt + 'deg';
+    if (unsettled) requestDraw();
     cursor.classList.toggle('label-above', y + label.offsetHeight + 22 > root.clientHeight);
   }
 
@@ -130,6 +167,7 @@ document.querySelectorAll('.card-portfolio, .btn-primary').forEach(card => {
 
   function reset() {
     pointer = undefined;
+    captionPosition = undefined;
     root.classList.remove('has-custom-cursor');
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;

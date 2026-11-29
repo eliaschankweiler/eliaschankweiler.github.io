@@ -1,0 +1,29 @@
+.project-back {
+  position: fixed;
+  z-index: 1000;
+  inset-block-start: max(0.75rem, env(safe-area-inset-top));
+  inset-inline-start: max(0.75rem, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #5a3025;
+  border-radius: 999px;
+  background: #eee3d2;
+  color: #35221d;
+  font: 600 0.875rem/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.project-back:hover {
+  text-decoration: underline;
+}
+
+.project-back:focus-visible {
+  outline: 2px solid #fff5e8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #35221d;
+}

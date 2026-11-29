@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,16 +8,19 @@
   <link rel="stylesheet" href="stylesheets/styles.css">
   <title>Über Mich | Elia Schankweiler</title>
 </head>
+
 <body class="page-intro">
-  
+
   <nav class="site-nav" aria-label="Hauptnavigation">
-    <a class="site-nav__wordmark" href="index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
-    <button class="site-nav__toggle" type="button" aria-label="Menü öffnen" aria-controls="site-nav-panel" aria-expanded="false" hidden>
+    <a class="site-nav__wordmark" href="index.html" aria-label="Elia Schankweiler – Home"><span class="site-wordmark"
+        aria-hidden="true"></span></a>
+    <button class="site-nav__toggle" type="button" aria-label="Menü öffnen" aria-controls="site-nav-panel"
+      aria-expanded="false" hidden>
       <span aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <div class="site-nav__panel" id="site-nav-panel">
       <ul class="site-nav__list">
-        <li><a href="index.html" class="nav-link">Home</a></li>
+
         <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
         <li><a href="ueber-mich.html" class="nav-link" aria-current="page">Über mich</a></li>
       </ul>
@@ -24,124 +28,256 @@
   </nav>
 
   <button class="theme-toggle" type="button" aria-label="Heller Modus" aria-pressed="false" hidden>
-    <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-      <circle cx="12" cy="12" r="4"/>
-      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+    <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.75" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4" />
+      <path
+        d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
     </svg>
-    <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
-      <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
+    <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.75" stroke-linejoin="round">
+      <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />
     </svg>
   </button>
 
-  <!-- HERO SECTION -->
-  <section class="hero--intro wide-width" aria-labelledby="hero-title">
-    <div>
-      <p class="hero--intro__tag">Kreativität trifft Technik</p>
-      <h1 id="hero-title">Hinter den Pixeln.</h1>
-      <p class="hero--intro__subtitle">Wer ich bin & was mich antreibt.</p>
-    </div>
-  </section>
+  <main class="hero-scroll">
+    <!-- HERO SECTION -->
+    <section class="hero--intro hero--logo wide-width" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="page-logo-title" aria-label="Über mich">
+        <svg class="hero-logo" style="mask-image: url('img/icons/uebermich.svg')" viewBox="0 0 4068.144 562.019"
+          aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="hero-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="4068.144" height="562.019">
+              <g transform="scale(4.282256842105263 3.746793333333333)" fill="none" stroke="white"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" stroke-width="34" d="M8 148 L55 83 Q18 181 112 93 Q100 181 173 112"
+                  stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.01000;0.01156;0.05460;1" dur="10s" repeatCount="indefinite" />
+                </path>
+                <path pathLength="1" stroke-width="24" d="M58 53 L113 12" stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.05460;0.05494;0.06429;1" dur="10s" repeatCount="indefinite" />
+                </path>
+                <path pathLength="1" stroke-width="30" d="M117 49 L168 6" stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.06429;0.06462;0.07365;1" dur="10s" repeatCount="indefinite" />
+                </path>
+                <path pathLength="1" stroke-width="33"
+                  d="M165 126 Q188 57 216 12 Q228 47 167 119 C231 152 303 72 240 63 Q218 58 197 84"
+                  stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.07365;0.07581;0.13542;1" dur="10s" repeatCount="indefinite" />
+                </path>
+                <path pathLength="1" stroke-width="38"
+                  d="M239 123 Q299 117 334 78 Q368 35 325 54 Q251 130 352 110 Q394 90 407 65 Q424 43 472 50"
+                  stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.13542;0.13755;0.19640;1" dur="10s" repeatCount="indefinite" />
+                </path>
+                <path pathLength="1" stroke-width="84"
+                  d="M483 124 Q519 33 549 99 L556 144 Q562 41 600 79 L612 142 Q622 28 660 68 Q657 159 734 111"
+                  stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.19640;0.19906;0.27221;1" dur="10s" repeatCount="indefinite" />
+                </path>
+                <path pathLength="1" stroke-width="107" d="M737 44 L787 0" stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.27221;0.27253;0.28152;1" dur="10s" repeatCount="indefinite" />
+                </path>
+                <path pathLength="1" stroke-width="107"
+                  d="M730 83 Q702 155 789 129 Q839 115 851 47 Q868 -8 883 49 Q883 80 829 131 Q886 27 904 107 Q918 144 950 117"
+                  stroke-dasharray="1 4" stroke-dashoffset="2">
+                  <animate attributeName="stroke-dashoffset" values="2;2;1.25;0;0"
+                    keyTimes="0;0.28152;0.28427;0.36000;1" dur="10s" repeatCount="indefinite" />
+                </path>
+              </g>
+            </mask>
+          </defs>
+          <rect class="hero-logo__ink" width="100%" height="100%" fill="var(--accent-text)" />
+        </svg>
+      </h1>
+      <p class="hero--intro__subtitle">Wer ich bin &amp; was mich antreibt.</p>
+    </section>
 
-  <!-- INTRO & VITA -->
-  <section class="section-break wide-width padding--0-6">
-    <div class="layout-editorial">
-      <div class="sticky-side">
-        <h2 class="type-headline-large">Über mich</h2>
-        <p class="type-body-lg" style="margin-top: 1rem; opacity: 0.7;">Wer ich bin und Lebenslauf</p>
-      </div>
-      
-      <div class="layout-editorial__body">
-        <p style="margin-bottom: 1.5rem;">
-        Handball ist seit 17 Jahren ein großer Teil meines Lebens – seit 2024 spiele ich wieder beim HC Koblenz, und das Mannschaftstraining und die Spiele geben mir immer wieder neuen Antrieb. Neben dem Hallenboden bin ich gerne draußen unterwegs, vor allem auf dem Rennrad. Für mich ist es die perfekte Mischung aus Sport, frischer Luft und ein bisschen Ruhe für den Kopf.
-
-        Ich lese gerne Bücher, die fesseln und zum Nachdenken anregen, und genieße es, mich mit meiner Freundesgruppe aus dem Studium zu treffen – sei es für einen entspannten Abend oder einen spontanen Ausflug. Reisen gehört ebenfalls zu meinen Leidenschaften: Neue Länder, Kulturen und Orte zu entdecken, ist immer wieder spannend und inspirierend.
-
-        Zu Hause in Koblenz-Güls wohne ich zusammen mit meiner Freundin. Unser Zuhause ist für mich ein Rückzugsort, an dem ich Energie tanke und all die Eindrücke aus Sport, Reisen und Alltag sortiere.  
-        </p>
-        <p style="margin-bottom: 4rem;">
-          Auf dieser Seite möchte ich einen Blick hinter die Kulissen meiner Arbeit geben: von digitalen Interfaces über Branding-Projekte bis hin zu Printmedien. Kurz gesagt: Hier siehst du, woran ich Spaß habe und was ich bisher umgesetzt habe.
-        </p>
-
-        <!-- VITA TIMELINE -->
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="timeline-date"> August 2025 — Heute</span>
-            <h3 class="type-headline-sm">Mediengestalter Gestaltung und Technik mit Schwerpunkt Digital</h3>
-            <p>bei ensch-media in Trier</p>
+    <div class="home-content">
+      <!-- INTRO & VITA -->
+      <section class="section-break wide-width padding--0-6">
+        <div class="layout-editorial">
+          <div class="sticky-side">
+            <h2 class="type-headline-large">Über mich</h2>
+            <p class="type-body-lg" style="margin-top: 1rem; opacity: 0.7;">Wer ich bin und Lebenslauf</p>
           </div>
-          <div class="timeline-item">
-            <span class="timeline-date">September 2022 — Juli 2025</span>
-            <h3 class="type-headline-sm">Ausbildung zum Mediengestalter Gestaltung und Technik </h3>
-            <p>mit Schwerpunkt Digital bei ensch-media in Trier</p>
-          </div>
-          <div class="timeline-item">
-            <span class="timeline-date">September 2019 — August 2022</span>
-            <h3 class="type-headline-sm">Lehramtsstudium</h3>
-            <p>an der Universität Koblenz</p>
-          </div>
-          <div class="timeline-item">
-            <span class="timeline-date">August 2010 — Mai 2019</span>
-            <h3 class="type-headline-sm">Humboldt Gymnasium Trier</h3>
-            <p>Abschluss: Abitur</p>
+
+          <div class="layout-editorial__body">
+            <p style="margin-bottom: 1.5rem;">
+              Handball ist seit 17 Jahren ein großer Teil meines Lebens – seit 2024 spiele ich wieder beim HC Koblenz,
+              und das Mannschaftstraining und die Spiele geben mir immer wieder neuen Antrieb. Neben dem Hallenboden bin
+              ich gerne draußen unterwegs, vor allem auf dem Rennrad. Für mich ist es die perfekte Mischung aus Sport,
+              frischer Luft und ein bisschen Ruhe für den Kopf.
+
+              Ich lese gerne Bücher, die fesseln und zum Nachdenken anregen, und genieße es, mich mit meiner
+              Freundesgruppe aus dem Studium zu treffen – sei es für einen entspannten Abend oder einen spontanen
+              Ausflug. Reisen gehört ebenfalls zu meinen Leidenschaften: Neue Länder, Kulturen und Orte zu entdecken,
+              ist immer wieder spannend und inspirierend.
+
+              Zu Hause in Koblenz-Güls wohne ich zusammen mit meiner Freundin. Unser Zuhause ist für mich ein
+              Rückzugsort, an dem ich Energie tanke und all die Eindrücke aus Sport, Reisen und Alltag sortiere.
+            </p>
+            <p style="margin-bottom: 4rem;">
+              Auf dieser Seite möchte ich einen Blick hinter die Kulissen meiner Arbeit geben: von digitalen Interfaces
+              über Branding-Projekte bis hin zu Printmedien. Kurz gesagt: Hier siehst du, woran ich Spaß habe und was
+              ich bisher umgesetzt habe.
+            </p>
+
+            <!-- VITA TIMELINE -->
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-date"> August 2025 — Heute</span>
+                <h3 class="type-headline-sm">Mediengestalter Gestaltung und Technik mit Schwerpunkt Digital</h3>
+                <p>bei ensch-media in Trier</p>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-date">September 2022 — Juli 2025</span>
+                <h3 class="type-headline-sm">Ausbildung zum Mediengestalter Gestaltung und Technik </h3>
+                <p>mit Schwerpunkt Digital bei ensch-media in Trier</p>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-date">September 2019 — August 2022</span>
+                <h3 class="type-headline-sm">Lehramtsstudium</h3>
+                <p>an der Universität Koblenz</p>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-date">August 2010 — Mai 2019</span>
+                <h3 class="type-headline-sm">Humboldt Gymnasium Trier</h3>
+                <p>Abschluss: Abitur</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- BENTO GRID SECTION -->
-  <section class="section-break wide-width padding--0-6">
-    <h2 class="type-headline-large" style="margin-bottom: 3rem;">Short Facts</h2>
-    <div class="bento-grid">
-      <div class="bento-item bento-item--large">
-        <h3 class="type-headline-sm">Meine Philosophie</h3>
-        <p>Gutes Design ist unsichtbar. Es leitet den Nutzer intuitiv und lässt die Technik in den Hintergrund rücken, während das Erlebnis im Vordergrund steht.</p>
-      </div>
-      <div class="bento-item bento-item--small">
-        <span class="icon">📍</span>
-        <h4>Location</h4>
-        <p>Ansässig in Deutschland, bereit für Remote-Work weltweit.</p>
-      </div>
-      <div class="bento-item bento-item--small">
-        <span class="icon">☕</span>
-        <h4>Fuel</h4>
-        <p>Angetrieben durch guten Kaffee und neue Frameworks.</p>
-      </div>
-      <div class="bento-item bento-item--medium">
-        <h3 class="type-headline-sm">Tech Stack</h3>
-        <div class="flex-group gap-2" style="flex-wrap: wrap; margin-top: 1rem;">
-          <span class="chip">Figma</span>
-          <span class="chip">Sass</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">GSAP</span>
-          <span class="chip">React</span>
+      <section class="section-break wide-width padding--0-6 skills" aria-labelledby="skills-title">
+        <h2 class="type-headline-large" id="skills-title">Skills</h2>
+        <p>Vorläufige Einschätzung auf einer Skala von 1 bis 5.</p>
+        <div class="skills-grid">
+          <div>
+            <h3 class="type-headline-sm">UI &amp; Web</h3>
+            <ul class="skills-list" role="list">
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/figma.svg')"></span>
+                <span>Figma</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 4"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">4 / 5</span>
+              </li>
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/wordpress.svg')"></span>
+                <span>WordPress</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 4"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">4 / 5</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="type-headline-sm">Grafik &amp; Fotografie</h3>
+            <ul class="skills-list" role="list">
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/adobephotoshop.svg')"></span>
+                <span>Adobe Photoshop</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 4"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">4 / 5</span>
+              </li>
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/adobeillustrator.svg')"></span>
+                <span>Adobe Illustrator</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 4"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">4 / 5</span>
+              </li>
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/adobeindesign.svg')"></span>
+                <span>Adobe InDesign</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 4"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">4 / 5</span>
+              </li>
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/adobelightroom.svg')"></span>
+                <span>Adobe Lightroom</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 3"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">3 / 5</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="type-headline-sm">Video &amp; Motion</h3>
+            <ul class="skills-list" role="list">
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/adobepremierepro.svg')"></span>
+                <span>Adobe Premiere Pro</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 2"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">2 / 5</span>
+              </li>
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true"
+                  style="mask-image: url('img/software-logos/adobeaftereffects.svg')"></span>
+                <span>Adobe After Effects</span>
+                <span class="skill-scale" aria-hidden="true" style="--skill-level: 1"><span
+                    class="skill-scale__fill"></span></span>
+                <span class="skill-value">1 / 5</span>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="bento-item bento-item--medium">
-        <h3 class="type-headline-sm">Interessen</h3>
-        <p>Fotografie, generative Kunst und die Erkundung von KI im kreativen Prozess.</p>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- CALL TO ACTION -->
-  <section class="section-break wide-width padding--0-6" style="text-align: center;">
-    <h2 class="type-headline-md">Lust auf eine Zusammenarbeit?</h2>
-    <div style="margin-top: 2.5rem;">
-      <a href="mailto:hallo@eliaschankweiler.de" class="btn-primary">Schreib mir eine E-Mail</a>
+      <section class="section-break wide-width padding--0-6" aria-labelledby="facts-title">
+        <div class="layout-editorial">
+          <h2 class="type-headline-large" id="facts-title">Short Facts</h2>
+          <dl class="short-facts">
+            <div>
+              <dt>Über mich</dt>
+              <dd>27 Jahre alt, wohnhaft in Koblenz-Güls.</dd>
+            </div>
+            <div>
+              <dt>Sport</dt>
+              <dd>Ich spiele Handball beim HC Koblenz und fahre sehr gerne Ski.</dd>
+            </div>
+            <div>
+              <dt>Interessen</dt>
+              <dd>Technik und Politik.</dd>
+            </div>
+            <div>
+              <dt>Funfact</dt>
+              <dd>Ich habe mal Musik für Rap-Künstler in Wien gemacht.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
     </div>
-  </section>
+  </main>
 
   <footer class="site-footer wide-width">
     <a class="site-footer__wordmark" href="index.html" aria-label="Elia Schankweiler – Home">
-      <span>Elia</span>
-      <span>Schankweiler</span>
+      <span class="site-wordmark" aria-hidden="true"></span>
     </a>
     <nav class="site-footer__nav" aria-label="Fußnavigation">
       <div>
         <h2>Seiten</h2>
         <ul role="list">
-          <li><a href="index.html">Home</a></li>
+
           <li><a href="portfolio.html">Portfolio</a></li>
           <li><a href="ueber-mich.html" aria-current="page">Über mich</a></li>
         </ul>
@@ -152,6 +288,7 @@
           <li><a href="projekte/wave/wave.html">Wave Energy</a></li>
           <li><a href="projekte/trödelkiez2024/trödelkiez2024.html">Trödelkiez 2024</a></li>
           <li><a href="projekte/greenecoware/greenecoware.html">GreenEcoWare</a></li>
+          <li><a href="projekte/QuaSSL/quassl.html">QuaSSL</a></li>
           <li><a href="projekte/paulas-garden/paulas-garden.html">Paulas Garden</a></li>
         </ul>
       </div>
@@ -165,7 +302,9 @@
     </nav>
   </footer>
 
+  <script src="js/hero-depth.js"></script>
   <script src="js/card-glow.js"></script>
   <script src="js/scroll-reveal.js"></script>
 </body>
+
 </html>

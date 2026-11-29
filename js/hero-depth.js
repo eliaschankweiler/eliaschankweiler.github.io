@@ -1,7 +1,7 @@
 ﻿(() => {
-  const hero = document.querySelector('.hero--intro');
-  const track = hero?.parentElement;
-  if (!track) return;
+  const track = document.querySelector('.hero-scroll');
+  const hero = track?.querySelector('.hero--logo');
+  if (!hero) return;
   track.classList.add('is-depth-active');
 
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
@@ -12,11 +12,11 @@
     framePending = false;
     if (!motion.matches) return;
 
-    const distance = track.offsetHeight - hero.offsetHeight;
+    const distance = hero.offsetHeight * 0.85;
     const depth = distance > 0 ? Math.max(0, Math.min(-track.getBoundingClientRect().top / distance, 1)) : 0;
     if (depth === previousDepth) return;
 
-    hero.style.setProperty('--hero-depth', depth);
+    track.style.setProperty('--hero-depth', depth);
     previousDepth = depth;
   }
 

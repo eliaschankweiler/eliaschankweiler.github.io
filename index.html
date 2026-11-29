@@ -12,13 +12,13 @@
 <body class="page-home">
 
   <nav class="site-nav" aria-label="Hauptnavigation">
-    <a class="site-nav__wordmark" href="index.html" aria-label="Elia Schankweiler – Home"><span>Elia</span><span>Schankweiler</span></a>
+    <a class="site-nav__wordmark" href="index.html" aria-label="Elia Schankweiler – Home" aria-current="page"><span class="site-wordmark" aria-hidden="true"></span></a>
     <button class="site-nav__toggle" type="button" aria-label="Menü öffnen" aria-controls="site-nav-panel" aria-expanded="false" hidden>
       <span aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <div class="site-nav__panel" id="site-nav-panel">
       <ul class="site-nav__list">
-        <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
+
         <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
         <li><a href="ueber-mich.html" class="nav-link">Über mich</a></li>
       </ul>
@@ -36,153 +36,178 @@
   </button>
 
 
-  <div class="hero-scroll">
-    <section class="hero--intro wide-width" aria-labelledby="hero-title">
+  <main class="hero-scroll">
+    <section class="hero--intro hero--logo wide-width" aria-labelledby="hero-title">
+      <svg class="hero-logo" viewBox="0 0 2043.268 658.4" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="hero-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2043.268" height="658.4">
+            <!-- Brush paths trace the horizontal entry, loops and finishing strokes. -->
+            <g class="hero-logo__brush" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" style="--stroke-animation: stroke-0" stroke-width="125"
+                d="M 14 550 C 126 522 214 487 340 440 C 495 382 574 324 515 265 C 444 197 329 265 305 349 C 267 462 329 563 439 575 C 508 585 573 557 622 523"/>
+              <path pathLength="1" style="--stroke-animation: stroke-78; --pace: cubic-bezier(0.28, 0.45, 0.65, 1)" stroke-width="188"
+                d="M 622 523 C 748 518 864 465 882 381 C 908 277 947 140 1045 54 C 1110 -9 1169 82 1070 238 C 1000 342 866 443 801 484 C 893 522 1038 538 1172 516 C 1234 507 1260 488 1297 463"/>
+              <path pathLength="1" style="--stroke-animation: stroke-176" stroke-width="142"
+                d="M 1230 511 Q 1350 479 1380 380"/>
+              <path pathLength="1" style="--stroke-animation: stroke-208; --pace: cubic-bezier(0.24, 0.12, 0.68, 1)" stroke-width="118"
+                d="M 1763 317 C 1694 241 1575 310 1519 397 C 1445 509 1511 582 1600 556 C 1700 530 1791 447 1797 364 C 1800 333 1785 317 1763 317 C 1763 390 1767 489 1827 552 C 1884 611 1966 636 2035 629"/>
+              <path pathLength="1" style="--stroke-animation: stroke-318" stroke-width="150"
+                d="M 1204 137 Q 1352 51 1533 5"/>
+            </g>
+            <rect class="hero-logo__finish" width="2043.268" height="658.4" fill="white"/>
+          </mask>
+        </defs>
+        <rect class="hero-logo__ink" width="2043.268" height="658.4" fill="var(--accent-text)"/>
+      </svg>
       <div class="hero--intro__copy">
         <h1 id="hero-title"><span>Hi, ich bin Elia Schankweiler</span> <span>Mediengestalter Digital und Print</span></h1>
         <p class="hero--intro__welcome">Willkommen auf meiner Seite. Schön, dass du da bist!</p>
       </div>
     </section>
-  </div>
 
-  <ul class="software-logos wide-width" role="list" aria-label="Verwendete Programme">
-    <li><img src="img/software-logos/adobephotoshop.svg" alt="Adobe Photoshop" width="48" height="48"></li>
-    <li><img src="img/software-logos/adobeillustrator.svg" alt="Adobe Illustrator" width="48" height="48"></li>
-    <li><img src="img/software-logos/adobeindesign.svg" alt="Adobe InDesign" width="48" height="48"></li>
-    <li><img src="img/software-logos/adobelightroom.svg" alt="Adobe Lightroom" width="48" height="48"></li>
-    <li><img src="img/software-logos/adobepremierepro.svg" alt="Adobe Premiere Pro" width="48" height="48"></li>
-    <li><img src="img/software-logos/adobeaftereffects.svg" alt="Adobe After Effects" width="48" height="48"></li>
-    <li><img src="img/software-logos/figma.svg" alt="Figma" width="48" height="48"></li>
-    <li><img src="img/software-logos/wordpress.svg" alt="WordPress" width="48" height="48"></li>
-  </ul>
+    <div class="home-content">
+      <!-- TEASER: ÜBER MICH -->
+      <section class="section-break wide-width padding--0-6">
+        <div class="layout-editorial">
+          <!-- Linke Spalte: Überschrift -->
+          <h2 class="type-headline-large">Über mich</h2>
 
-  <!-- TEASER: ÜBER MICH -->
-  <section class="section-break wide-width padding--0-6">
-    <div class="layout-editorial">
-      <!-- Linke Spalte: Überschrift -->
-      <h2 class="type-headline-large">Über mich</h2>
-
-      <!-- Rechte Spalte: Inhalt & Button -->
-      <div class="layout-editorial__body">
-        <p style="margin-bottom: 1.5rem;">
-          <strong>Hey, ich bin Elia Schankweiler aus Koblenz.</strong>
-          Seit 2025 bin ich ausgebildeter Mediengestalter Digital. Während meiner Ausbildung habe ich mich besonders für
-          UI/UX-Design und Corporate Design begeistert – ich liebe es, Ideen in klare, funktionale und ästhetische
-          Designs zu verwandeln. Gleichzeitig durfte ich viel im Printbereich lernen, sodass ich auch klassische
-          Printprodukte gestalten kann.
-        </p>
-        <p style="margin-bottom: 2rem;">
-          Auf dieser Seite möchte ich einen Blick hinter die Kulissen meiner Arbeit geben: von digitalen Interfaces über
-          Branding-Projekte bis hin zu Printmedien. Kurz gesagt: Hier siehst du, woran ich Spaß habe und was ich bisher
-          umgesetzt habe.
-        </p>
-        <a href="./ueber-mich.html" class="btn-primary">Mehr über mich</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- TEASER: PORTFOLIO HIGHLIGHTS -->
-  <section class="section-break wide-width padding--0-6">
-    <div class="layout-editorial" style="margin-bottom: 3rem;">
-      <!-- Linke Spalte: Überschrift -->
-      <h2 class="type-headline-large">Portfolio</h2>
-
-      <!-- Rechte Spalte: Kurzer Text -->
-      <div class="layout-editorial__body">
-        <p style="margin-bottom: 2rem;">
-          Hier findest du eine Auswahl meiner aktuellen Projekte. Von UI/UX Design bis hin zu Branding und Printmedien.
-        </p>
-
-        <!-- Ausgerichteter Button wie oben bei Über mich -->
-        <div>
-          <a href="./portfolio.html" class="btn-primary">Zum gesamten Portfolio</a>
+          <!-- Rechte Spalte: Inhalt & Button -->
+          <div class="layout-editorial__body">
+            <p style="margin-bottom: 1.5rem;">
+              <strong>Hey, ich bin Elia Schankweiler aus Koblenz.</strong>
+              Seit 2025 bin ich ausgebildeter Mediengestalter Digital. Während meiner Ausbildung habe ich mich besonders für
+              UI/UX-Design und Corporate Design begeistert – ich liebe es, Ideen in klare, funktionale und ästhetische
+              Designs zu verwandeln. Gleichzeitig durfte ich viel im Printbereich lernen, sodass ich auch klassische
+              Printprodukte gestalten kann.
+            </p>
+            <p style="margin-bottom: 2rem;">
+              Auf dieser Seite möchte ich einen Blick hinter die Kulissen meiner Arbeit geben: von digitalen Interfaces über
+              Branding-Projekte bis hin zu Printmedien. Kurz gesagt: Hier siehst du, woran ich Spaß habe und was ich bisher
+              umgesetzt habe.
+            </p>
+            <a href="./ueber-mich.html" class="btn-primary">Mehr über mich</a>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- TEASER: PORTFOLIO HIGHLIGHTS -->
+      <section class="section-break wide-width padding--0-6">
+        <div class="layout-editorial" style="margin-bottom: 3rem;">
+          <!-- Linke Spalte: Überschrift -->
+          <h2 class="type-headline-large">Portfolio</h2>
+
+          <!-- Rechte Spalte: Kurzer Text -->
+          <div class="layout-editorial__body">
+            <p style="margin-bottom: 2rem;">
+              Hier findest du eine Auswahl meiner aktuellen Projekte. Von UI/UX Design bis hin zu Branding und Printmedien.
+            </p>
+
+            <!-- Ausgerichteter Button wie oben bei Über mich -->
+            <div>
+              <a href="./portfolio.html" class="btn-primary">Zum gesamten Portfolio</a>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="project-view" role="group" aria-label="Projektansicht" hidden>
+          <button type="button" data-project-view="grid" aria-controls="projects" aria-pressed="true" aria-label="Raster" title="Raster">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button type="button" data-project-view="list" aria-controls="projects" aria-pressed="false" aria-label="Liste" title="Liste">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
+          </button>
+        </div>
+        <div class="portfolio-grid" id="projects" data-view="grid" data-desktop-view="list">
+
+          <!-- Wave Energy -->
+          <article class="project-item">
+            <a href="projekte/wave/wave.html">
+              <div class="card-portfolio">
+                <img src="img/hero-projekte/wave.jpg" loading="lazy" alt="Wave Energy" class="card-portfolio__image">
+              </div>
+              <div class="card-portfolio__body">
+                <h3 class="card-portfolio__title">Wave Energy</h3>
+                <p class="card-portfolio__description">Branding & Full-Stack Development</p>
+                <span class="chip">UI/UX & Code</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Trödelkiez 2024 -->
+          <article class="project-item">
+            <a href="projekte/trödelkiez2024/trödelkiez2024.html">
+              <div class="card-portfolio">
+                <img src="img/hero-projekte/troedelkiez.jpg" loading="lazy" alt="Trödelkiez 2024" class="card-portfolio__image">
+              </div>
+              <div class="card-portfolio__body">
+                <h3 class="card-portfolio__title">Trödelkiez 2024</h3>
+                <p class="card-portfolio__description">Street Photography in Trier-West</p>
+                <span class="chip">Fotografie</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- GreenEcoWare -->
+          <article class="project-item">
+            <a href="projekte/greenecoware/greenecoware.html">
+              <div class="card-portfolio">
+                <img src="img/hero-projekte/greenecoware.jpg" loading="lazy" alt="GreenEcoWare"
+                  class="card-portfolio__image">
+              </div>
+              <div class="card-portfolio__body">
+                <h3 class="card-portfolio__title">GreenEcoWare</h3>
+                <p class="card-portfolio__description">Nachhaltiges Geschirr für die Gastronomie</p>
+                <span class="chip">Branding & UI/UX</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-item">
+            <a href="projekte/QuaSSL/quassl.html">
+              <div class="card-portfolio">
+                <img src="projekte/QuaSSL/quassl-logos_final_1.png" loading="lazy" alt="QuaSSL"
+                  class="card-portfolio__image">
+              </div>
+              <div class="card-portfolio__body">
+                <h3 class="card-portfolio__title">QuaSSL</h3>
+                <p class="card-portfolio__description">Logo und Flyer für ein Projekt der Universität Koblenz.</p>
+                <span class="chip">Branding & UI/UX</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Paulas Garden -->
+          <article class="project-item">
+            <a href="projekte/paulas-garden/paulas-garden.html">
+              <div class="card-portfolio">
+                <img src="img/hero-projekte/paulas-garden.jpg" loading="lazy" alt="Paulas Garden"
+                  class="card-portfolio__image">
+              </div>
+              <div class="card-portfolio__body">
+                <h3 class="card-portfolio__title">Paulas Garden</h3>
+                <p class="card-portfolio__description">Eine Web-App für ein Gartencenter</p>
+                <span class="chip">UX/UI-Design </span>
+              </div>
+            </a>
+          </article>
+
+        </div>
+      </section>
     </div>
-
-
-
-    <div class="project-view" role="group" aria-label="Projektansicht" hidden>
-      <button type="button" data-project-view="grid" aria-controls="projects" aria-pressed="true" aria-label="Raster" title="Raster">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      </button>
-      <button type="button" data-project-view="list" aria-controls="projects" aria-pressed="false" aria-label="Liste" title="Liste">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
-      </button>
-    </div>
-    <div class="portfolio-grid" id="projects" data-view="grid" data-desktop-view="list">
-
-      <!-- Wave Energy -->
-      <article class="project-item">
-        <a href="projekte/wave/wave.html">
-          <div class="card-portfolio">
-            <img src="img/hero-projekte/wave.jpg" loading="lazy" alt="Wave Energy" class="card-portfolio__image">
-          </div>
-          <div class="card-portfolio__body">
-            <h3 class="card-portfolio__title">Wave Energy</h3>
-            <p class="card-portfolio__description">Branding & Full-Stack Development</p>
-            <span class="chip">UI/UX & Code</span>
-          </div>
-        </a>
-      </article>
-
-      <!-- Trödelkiez 2024 -->
-      <article class="project-item">
-        <a href="projekte/trödelkiez2024/trödelkiez2024.html">
-          <div class="card-portfolio">
-            <img src="img/hero-projekte/troedelkiez.jpg" loading="lazy" alt="Trödelkiez 2024" class="card-portfolio__image">
-          </div>
-          <div class="card-portfolio__body">
-            <h3 class="card-portfolio__title">Trödelkiez 2024</h3>
-            <p class="card-portfolio__description">Street Photography in Trier-West</p>
-            <span class="chip">Fotografie</span>
-          </div>
-        </a>
-      </article>
-
-      <!-- GreenEcoWare -->
-      <article class="project-item">
-        <a href="projekte/greenecoware/greenecoware.html">
-          <div class="card-portfolio">
-            <img src="img/hero-projekte/greenecoware.jpg" loading="lazy" alt="GreenEcoWare"
-              class="card-portfolio__image">
-          </div>
-          <div class="card-portfolio__body">
-            <h3 class="card-portfolio__title">GreenEcoWare</h3>
-            <p class="card-portfolio__description">Nachhaltiges Geschirr für die Gastronomie</p>
-            <span class="chip">Branding & UI/UX</span>
-          </div>
-        </a>
-      </article>
-
-      <!-- Paulas Garden -->
-      <article class="project-item">
-        <a href="projekte/paulas-garden/paulas-garden.html">
-          <div class="card-portfolio">
-            <img src="img/hero-projekte/paulas-garden.jpg" loading="lazy" alt="Paulas Garden"
-              class="card-portfolio__image">
-          </div>
-          <div class="card-portfolio__body">
-            <h3 class="card-portfolio__title">Paulas Garden</h3>
-            <p class="card-portfolio__description">Eine Web-App für ein Gartencenter</p>
-            <span class="chip">UX/UI-Design </span>
-          </div>
-        </a>
-      </article>
-
-    </div>
-  </section>
+  </main>
 
   <footer class="site-footer wide-width">
     <a class="site-footer__wordmark" href="index.html" aria-label="Elia Schankweiler – Home">
-      <span>Elia</span>
-      <span>Schankweiler</span>
+      <span class="site-wordmark" aria-hidden="true"></span>
     </a>
     <nav class="site-footer__nav" aria-label="Fußnavigation">
       <div>
         <h2>Seiten</h2>
         <ul role="list">
-          <li><a href="index.html" aria-current="page">Home</a></li>
+
           <li><a href="portfolio.html">Portfolio</a></li>
           <li><a href="ueber-mich.html">Über mich</a></li>
         </ul>
@@ -193,6 +218,7 @@
           <li><a href="projekte/wave/wave.html">Wave Energy</a></li>
           <li><a href="projekte/trödelkiez2024/trödelkiez2024.html">Trödelkiez 2024</a></li>
           <li><a href="projekte/greenecoware/greenecoware.html">GreenEcoWare</a></li>
+          <li><a href="projekte/QuaSSL/quassl.html">QuaSSL</a></li>
           <li><a href="projekte/paulas-garden/paulas-garden.html">Paulas Garden</a></li>
         </ul>
       </div>
@@ -206,7 +232,6 @@
     </nav>
   </footer>
 
-  <script src="js/hero-typewriter.js"></script>
   <script src="js/hero-depth.js"></script>
   <script src="js/project-view.js"></script>
   <script src="js/card-glow.js"></script>
